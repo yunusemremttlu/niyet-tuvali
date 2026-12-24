@@ -1,0 +1,19 @@
+{
+  "name": "niyet-tuvali",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Boş başlayan, kullanıcının niyetiyle şekillenen AI-native tuval",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/unit.test.js tests/golden.test.js",
+    "test:golden:live": "node scripts/golden-live.js",
+    "test:e2e": "playwright test"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "aciklama": "10 örnek niyet ve beklenen kutu tanımı. 'simdi' sabittir ki göreli tarihler hep aynı çıksın. 'beklenen' içindeki alanlar birebir karşılaştırılır.",
+  "simdi": "2026-12-24T10:00",
+  "saatDilimi": "Europe/Istanbul",
+  "ornekler": [
+    { "niyet": "Final sınavıma geri sayım koy, 15 Ocak 2027 saat 09:00", "beklenen": { "type": "countdown", "target": "2027-01-15T09:00" } },
+    { "niyet": "Yılbaşına geri sayım, ilerleme çubuğu da olsun", "beklenen": { "type": "countdown", "target": "2027-01-01T00:00", "progress": true } },
+    { "niyet": "Bugünkü yapılacaklarım: rapor yaz, spora git, annemi ara", "beklenen": { "type": "todo", "items": [ { "text": "rapor yaz", "done": false }, { "text": "spora git", "done": false }, { "text": "annemi ara", "done": false } ] } },
+    { "niyet": "İstanbul hava durumu", "beklenen": { "type": "weather", "city": "İstanbul" } },
+    { "niyet": "Tokyo'da saat kaç, göster", "beklenen": { "type": "clock", "timezone": "Asia/Tokyo" } },
+    { "niyet": "Not al: hocaya proje konusunu sor", "beklenen": { "type": "note", "text": "hocaya proje konusunu sor" } },
+    { "niyet": "https://github.com adresini tuvale koy", "beklenen": { "type": "link", "links": [ { "url": "https://github.com/" } ] } },
+    { "niyet": "Çalışma saatleri grafiği: Pzt 2, Sal 4, Çar 3", "beklenen": { "type": "chart", "chartType": "bar", "points": [ { "label": "Pzt", "value": 2 }, { "label": "Sal", "value": 4 }, { "label": "Çar", "value": 3 } ] } },
+    { "niyet": "Günde 8 bardak su içmek istiyorum, sayalım", "beklenen": { "type": "counter", "goal": 8 } },
+    { "niyet": "25 dakikalık pomodoro", "beklenen": { "type": "timer", "minutes": 25 } }
+  ]
+}
