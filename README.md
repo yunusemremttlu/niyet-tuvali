@@ -2,7 +2,6 @@
 
 Boş başlayan, söylediklerinle şekillenen kişisel web sayfası. Ne istediğini yazarsın ya da söylersin; yapay zekâ bir kutu önerir, tuvalde önizlemesini gösterir ve sorar: **"Saklayayım mı?"**
 
-
 | Boş tuval | Dolu tuval |
 |---|---|
 | ![Boş tuval](docs/bos-tuval.png) | ![Sekiz kutulu tuval](docs/dolu-tuval.png) |
@@ -32,7 +31,6 @@ Görüntüler otomatik testten alındı; tarih ve hava durumu değerleri testte 
 | Z5 Pin, taşı, boyutlandır | Başlığından sürüklenir, köşesinden boyutlandırılır (760 pikselden geniş ekranda). |
 | Z6 Düzenle ve sil | "Geri sayıma ilerleme çubuğu ekle" gibi bir cümleyle ya da kutudaki "Düzelt" ve "Sil" ile. Silme geri alınabilir. |
 | Z7 Kalıcılık | `localStorage`; yer, boyut, içerik ve geçmiş saklanır. |
-| Z8 Canlı yayın | Vercel (önerilen) ya da GitHub Pages. |
 | Z9 Hata yönetimi | Zaman aşımı, kota, ağ, geçersiz anahtar, bozuk JSON ve şema dışı çıktı için ayrı mesaj. Tuval etkilenmez, yazdığın cümle kaybolmaz. |
 
 ## Mimari
@@ -40,7 +38,7 @@ Görüntüler otomatik testten alındı; tarih ve hava durumu değerleri testte 
 ```mermaid
 flowchart LR
   N[Niyet: yazı ya da ses] --> E{Motor}
-  E -->|site anahtarı| P[Vercel fonksiyonu<br>api/intent.js] --> G[OpenRouter ya da Gemini]
+  E -->|site anahtarı| P[Sunucu fonksiyonu<br>api/intent.js] --> G[OpenRouter ya da Gemini]
   E -->|kullanıcının anahtarı| G2[Gemini ya da OpenRouter]
   E -->|anahtar yok| L[Yerel kurallar]
   G --> J[JSON karar]
@@ -75,9 +73,9 @@ flowchart LR
 | `js/widgets.js` | 10 hazır bileşen |
 | `js/store.js` | Oturum ve kalıcılık |
 | `js/app.js` | Arayüz ve onay akışı |
-| `api/intent.js` | Anahtarı gizleyen Vercel fonksiyonu |
+| `api/intent.js` | Anahtarı gizleyen sunucu fonksiyonu |
 
-**Teknolojiler:** HTML, CSS, JavaScript (derleme adımı yok), GridStack 14, OpenRouter (GLM 5.3), Open-Meteo, Vercel Functions, Playwright, Node test runner.
+**Teknolojiler:** HTML, CSS, JavaScript (derleme adımı yok), GridStack 14, OpenRouter (GLM 5.3), Open-Meteo, Playwright, Node test runner.
 
 ## Kurulum
 
@@ -89,10 +87,6 @@ npm start          # http://localhost:3000
 ```
 
 Yapay zekâ için `.env.example` dosyasını `.env` olarak kopyala ve [OpenRouter](https://openrouter.ai/settings/keys)'dan aldığın anahtarı `OPENROUTER_API_KEY` satırına yaz. Gemini de desteklenir (`GEMINI_API_KEY`). `.env` repoya girmez.
-
-**Vercel:** Repoyu içe aktar, Environment Variables bölümüne `OPENROUTER_API_KEY` ekle, yayınla. Framework "Other", derleme komutu boş kalır.
-
-**GitHub Pages:** Settings > Pages > Deploy from a branch > `main` / root. Burada sunucu fonksiyonu çalışmaz; kullanıcı kendi anahtarını sağ üstteki ayarlardan girer.
 
 ## Testler
 
@@ -121,7 +115,7 @@ Varsayılan model OpenRouter'daki `z-ai/glm-5.3:free`; **sorgu başına maliyet 
 
 - Oturum ve tuval yalnızca o tarayıcıda durur, cihazlar arasında taşınmaz. Aynı bilgisayarı kullanan biri geliştirici araçlarından verileri görebilir.
 - İstek gönderildiğinde tuvaldeki kutuların içeriği de seçili yapay zekâ sağlayıcısına gider.
-- Vercel fonksiyonundaki hız sınırı bellekte tutulur; kotayı korur ama kesin bir engel değildir.
+- Sunucu fonksiyonundaki hız sınırı bellekte tutulur; kotayı korur ama kesin bir engel değildir.
 - Dar ekranda kutular tek sütuna dizilir; taşıma ve boyutlandırma geniş ekranda yapılır.
 
 ## Lisanslar
