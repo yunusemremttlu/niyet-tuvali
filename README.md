@@ -2,8 +2,6 @@
 
 Boş başlayan, söylediklerinle şekillenen kişisel web sayfası. Ne istediğini yazarsın ya da söylersin; yapay zekâ bir kutu önerir, tuvalde önizlemesini gösterir ve sorar: **"Saklayayım mı?"**
 
-- **Canlı link:** _(yayınlayınca buraya ekle)_
-- **Demo videosu:** _(YouTube linkini buraya ekle)_
 
 | Boş tuval | Dolu tuval |
 |---|---|
